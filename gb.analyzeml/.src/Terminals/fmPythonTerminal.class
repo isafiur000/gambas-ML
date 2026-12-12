@@ -21,6 +21,7 @@ Private $vecModels As String[]
 Private $paraCol As String[]
 Private $numbCol As String[]
 Private $catgCol As String[]
+Private $mixCol As String[]
 Private $defined As Boolean
 
 Private $libprocess As String[]
@@ -32,8 +33,6 @@ Private $numXStr As String
 Private $catYStr As String
 Private $numYStr As String
 Private $preProcess As String[]
-
-Private $useGensim As Boolean = True
 
 Public Sub _new()
 
@@ -604,6 +603,21 @@ Public Sub btnmarkmiss_Click()
 
 End
 
+Public Sub btnconvbool_Click()
+
+  Dim xList As String[]
+  Dim i As Integer
+
+  xList = SelectListView("Columns to drop", $Columns, False)
+  If xList And If xList.Count Then
+    TerminalInput("#Convert To Boolean")
+    For i = 0 To xList.Count - 1
+      TerminalInput(Subst("orig_data['&1'] = orig_data['&1'].replace({'False': False, 'True': True}).astype(bool)", xList[i]))
+    Next
+  Endif
+
+End
+
 Private Function GetCategColumns(totCols As String[]) As String[]
 
   Dim xList As String[]
@@ -628,12 +642,19 @@ Private Sub DefineColumns()
 
   Dim cmdLst As New String[]
   Dim aList As String[]
+  Dim bList As String[]
   Dim cList As String[]
   Dim i As Integer
+  Dim j As Integer
   Dim k As Integer
 
   aList = $numbCol.Copy()
-  cList = GetCategColumns($Columns)
+  bList = GetCategColumns($Columns)
+  If $mixCol And If $mixCol.Count Then
+    cList = modString.GetRemainingArray(bList, $mixCol)
+  Else
+    cList = bList
+  Endif
   $catgCol = cList.Copy()
 
   If aList.Count Then
@@ -833,14 +854,20 @@ End
 Public Sub btnnewcolumn_Click()
 
   Dim xList As String[]
+  Dim i As Integer
 
   xList = SelectListView("Merge Columns to New Column", $Columns, False)
   If xList And If xList.Count Then
+    $mixCol = xList.Copy()
+    For i = 0 To xList.Count - 1
+      xList[i] = "'" & xList[i] & "'"
+    Next
     TerminalInput("#Merge selected columns into a new column")
     TerminalInput("orig_data['MultiLabel'] = orig_data[[" & xList.Join(", ") & "]].values.tolist()")
     TerminalInput("orig_data = orig_data.drop([" & xList.Join(", ") & "], axis = 1)")
     $Columns.Add("MultiLabel")
     $Columns = GetDataFrameColumns()
+    DefineColumns()
   Endif
 
 End
@@ -1048,16 +1075,7 @@ Public Sub btntokenize_Click()
 
   TerminalInput("#Import NLP libraries")
   TerminalInputList(xlibs)
-  If $useGensim = True Then
-    TerminalInput("import gensim")
-  Endif
-
-  cmdLst = New String[]
-  cmdLst.Add("'nltk version :', nltk.__version__")
-  If $useGensim = True Then
-    cmdLst.Add("'gensim version :', gensim.__version__")
-  Endif
-  TerminalInputList(cmdLst)
+  TerminalInput("'nltk version :', nltk.__version__")
 
   If $paraCol.Count Then
     If chkcleanpara.Value = True Then

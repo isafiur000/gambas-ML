@@ -13,7 +13,7 @@
       MoveScaled(0,1,120,45)
       Arrangement = Arrange.Horizontal
       { Panel5 Panel
-        MoveScaled(0,0,23,34)
+        MoveScaled(0,0,23,39)
         Border = Border.Plain
         { btndatainit Button
           MoveScaled(1,0.5,21,4)
@@ -25,16 +25,9 @@
           Text = ("Load Data")
         }
         { btndatainstall Button
-          MoveScaled(1,27,21,3.5)
+          MoveScaled(1,35,21,3.5)
           Text = ("Install Libs")
           Border = False
-        }
-        { Label22 Label
-          MoveScaled(1,31,21,2)
-          Font = Font["Bold,-1"]
-          Alignment = Align.Center
-          Border = Border.Plain
-          Text = ("© Safiur Rahman")
         }
         { Panel6 Panel
           MoveScaled(1,10,21,14)
@@ -90,25 +83,16 @@
           Picture = Picture["icon:/small/edit"]
         }
         { lblchangedate3 Label
-          MoveScaled(1,25,15,3)
+          MoveScaled(1,29,15,3)
           Border = Border.Plain
           Text = ("Missing Values")
         }
         { cmbprocessmiss ComboBox
-          MoveScaled(17,25,18,3)
+          MoveScaled(17,29,18,3)
         }
         { btnprocessmiss ToolButton
-          MoveScaled(36,25,3,3)
-          Picture = Picture["icon:/small/right"]
-        }
-        { Label7 Label
-          MoveScaled(1,29,34,3)
-          Border = Border.Plain
-          Text = ("Randomize Row sequence")
-        }
-        { btnrandomrow ToolButton
           MoveScaled(36,29,3,3)
-          Picture = Picture["icon:/small/apply"]
+          Picture = Picture["icon:/small/right"]
         }
         { ScrollView1 ScrollView
           MoveScaled(48,1,46,32)
@@ -275,18 +259,27 @@
           MoveScaled(36,5,3,3)
           Picture = Picture["icon:/small/delete"]
         }
+        { lblchangedate4 Label
+          MoveScaled(1,25,34,3)
+          Border = Border.Plain
+          Text = ("Convert String to Boolean")
+        }
+        { btnconvbool ToolButton
+          MoveScaled(36,25,3,3)
+          Picture = Picture["icon:/small/edit"]
+        }
         Index = 1
         Text = ("Features Processing")
         { Label25 Label
-          MoveScaled(1,5,8,3)
+          MoveScaled(1,9,8,3)
           Border = Border.Plain
           Text = ("Target")
         }
         { cmbdependent ComboBox
-          MoveScaled(10,5,25,3)
+          MoveScaled(10,9,25,3)
         }
         { btnsettarget ToolButton
-          MoveScaled(36,5,3,3)
+          MoveScaled(36,9,3,3)
           Picture = Picture["icon:/small/apply"]
         }
         { Panel30 Frame
@@ -374,6 +367,15 @@
         { btnnewcolumn ToolButton
           MoveScaled(36,1,3,3)
           Picture = Picture["icon:/small/add"]
+        }
+        { Label7 Label
+          MoveScaled(1,5,34,3)
+          Border = Border.Plain
+          Text = ("Randomize Row sequence")
+        }
+        { btnrandomrow ToolButton
+          MoveScaled(36,5,3,3)
+          Picture = Picture["icon:/small/apply"]
         }
         Index = 2
         Text = ("Encoding and Normalization")
@@ -930,6 +932,13 @@
         { Button1 Button
           MoveScaled(17,5,25,4)
           Text = ("Dump Outputs")
+        }
+        { Label22 Label
+          MoveScaled(75,31,21,2)
+          Font = Font["-1"]
+          Alignment = Align.Center
+          Border = Border.Plain
+          Text = ("© Safiur Rahman")
         }
         Index = 0
       }

@@ -1,0 +1,18 @@
+' Gambas module file
+
+Public Function GetRemainingArray(fullList As String[], presentList As String[]) As String[]
+
+  Dim tablist As String[]
+  Dim xtab As String
+
+  tablist = New String[]
+  If fullList And If fullList.Count Then
+    For Each xtab In fullList
+      If presentList.Exist(xtab) = False Then
+        tablist.Add(xtab)
+      Endif
+    Next
+  Endif
+  Return tablist
+
+End

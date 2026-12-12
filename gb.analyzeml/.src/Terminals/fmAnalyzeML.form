@@ -7,11 +7,11 @@
   Arrangement = Arrange.Vertical
   { mnufile Menu
     Text = ("File")
+    { mnuselect Menu
+      Text = ("Import")
+    }
     { mnureload Menu
       Text = ("Reload")
-    }
-    { mnuselect Menu
-      Text = ("Select")
     }
   }
   { !Panel1 Panel

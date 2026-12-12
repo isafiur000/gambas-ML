@@ -55,4 +55,10 @@ End
 
 Public Sub mnuselect_Click()
 
+  If Dialog.OpenFile() Then Return
+  $sPath = Dialog.Path
+  If Exist($sPath) Then
+    SetParameters()
+  Endif
+
 End
